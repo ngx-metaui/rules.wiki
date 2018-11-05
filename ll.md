@@ -1,0 +1,1 @@
+![Schema](https://github.com/ngx-meta/rules/blob/master/docs/meta/meta-wiki-1.png)
