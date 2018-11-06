@@ -32,7 +32,7 @@ Here we say only e.g.: If it is type `Money`, instantiate component that is call
     }
 ```
 
-However if you know `Angular` enough you know can't really instantiate a component based on its name 
+However if you know `Angular` enough you know you can't really instantiate a component based on its name 
 you need to have a **type**. For these reason we have `Component Registry` that maps a name to a type.
 
 ##### Layouts
@@ -43,7 +43,7 @@ that are created in order to create a placeholder for some widgets or other layo
 Let me give you example with this container `MetaFormTable` used to render a form fields. It needs 
 to be backed up by some real visual component that knows how to do that.
 
-```ts
+```html
 <ng-template [ngIf]="isFiveZoneLayout">
 
   <aw-form-table #metaFormTable [editable]="editing" [useFiveZone]="isFiveZoneLayout"
@@ -70,7 +70,7 @@ rendering to the UI Library!
 In this other example we have another container that can render list of collapsible sections so you can place 
 your dynamic content into it. 
 
-```ts
+```html
   <m-context *ngFor="let layout of allLayouts; let i = index" [layout]="layout.name"
              [operation]="sectionOperations[layout.name]"
              (afterContextSet)="afterContextSet($event)"
@@ -121,8 +121,8 @@ and then you could plug-in your own UI implementation  `MaterialRulesModule.forR
 And `MetaUIRulesModule` would know nothing about underlying UI library. 
 
 Of course there would be other challenges and refactoring such as:
-  * We need to refactor the key component  `MetaIncludeComponent` to have less dependency on the current `rules/lib/core
-  * Need to migrate the whole concept of BaseComponent that aggregates common functionality
+  * We need to refactor the key component  `MetaIncludeComponent` to have less dependency on the current `rules/lib/core`
+  * Need to migrate the whole concept of `BaseComponent` that aggregates common functionality
     * Revisit this as we to leave actual implementation on the UI library we might not even need this.
   * Revisit external libraries that are currently used by MetaUI for collections manipulation  
     * We should see if we can not replace it with native ones. 
@@ -130,7 +130,7 @@ Of course there would be other challenges and refactoring such as:
   things around.
   
 
-The flow might work like this:
+**The flow might work like this:**
 
 1. Once we import `MetaUIRulesModule.forRoot()` it will:
     * Use `APP_INITIALIZER` to preload system rules as they must be loaded first
@@ -244,9 +244,9 @@ To separate this I am thinking  that MetUI will still keep Layout part but on th
 we refer to some external component we will use some kind of _Rendering Template._ Not sure if this is fully 
 possible the way we instantiate this but.. 
 
-e.g. 
+**e.g.:** 
 
-*  There is a `MetaLayout` class that should be abstract  that provides common set of method 
+*  There is a `MetaLayout` class that should be abstract and provides common set of method 
 to work with the layout properties pushed to current context. 
 
 
@@ -281,11 +281,8 @@ export class MetaLayout extends MetaBaseComponent implements OnDestroy {
   }
 ```
 
-and every MetaUI `layout` container inherits from this class to implement some functionality except Forms.
-
-
-e.g.: 
-**MetaSections**
+and every MetaUI `layout` container inherits from this class to implement some functionality such 
+as _MetaSections_:
 
 ```ts
 @Component({
@@ -304,24 +301,7 @@ export class MetaSectionsComponent extends MetaLayout implements AfterViewInit {
       this.sectionOperations[value.name] = 'view';
     });
   }
-
-  /**
-   * Action handler to broadcast event outside so it can be handled by the application
-   *
-   */
-  onAction(name: string, sectionIndex: number, cnxName: string, event: any): void {
-        
-..
-  }
-
-  /**
-   *
-   * Retrieves a property from the current context
-   *
-   */
-  sectionProp(propName: string, cnxName: string, defaultVal: any): any {
-        ...
-  }
+    ...
 ```
 
 with following HTML template creating dependency to `aw-section`:
@@ -373,10 +353,10 @@ document I describe some way we can get around this.
 Forms as the `container` to host actual input widgets it needs to be reimplemented  for each
 ui library as there is specific css layout system, specific ui components, etc..
 
-When you look at the `primeNG` or `Material 2`, all provides you with components to add widgets for input, 
-hint and handle error but for a developer its allot of repetition. 
+When you look at the `primeNG` or `Material 2`, all provides you with components to add widgets for inputs, 
+hints and handle errors but for a developer its allot of repetition. 
 
-You want maximum productivity to keep the heavy lifting to the component and let developer to focus only 
+You want maximum productivity to keep the heavy lifting to the component and let developers to focus only 
 on the assembly.    
 
 Looking at this [demo][1] and the way you define forms mostly likely you will not make it any better you need all this, but 
@@ -396,10 +376,9 @@ So instead of having something like in above demo, you want something like this:
         <input matInput [(ngModel)]="object.lastName" required>
     </form-row>
 </FormContainer>
-
 ```
 
-This can render nice form without worrying about its internals how to structure the layout, positioning etc.. 
+This can render a form without worrying about its internals how to structure the layout, positioning etc.. 
 
 You want to just assemble things together. And having things wrapped in this container or form-rows
 you can easily add additional feature to it on one single place. When you decide you want to put 
@@ -508,18 +487,19 @@ templates_ (but this must be tested. Maybe we will move everything to this layer
 
 
 
-There is not much to add to this section is this is more about to prototype something and go from there. 
+There is not much to add to this section as this is more about to prototype something and go from there. 
 
 
 
-**Declarative Layout**
+## Declarative Layout
 
 Even current `metaui` relies on some predefined zones with a naming conversion `zLeft, zRight, ZTop,`
 etc.. but it does not have to be like this if we have way how to define flexible layout with named zones. 
 It does not matter if you deal with some `css grid system`, or you use `FlexLayout` you always need to deal
-with pretty low level thing (css, grid systems, positioning elements on the page uff. ).
+with pretty low level thing (css, grid systems, positioning elements on the page uff. ) and it complicates 
+things.
 
-We just want to have a component that could look like this where you are able to declare layout and dont 
+What if we could have a a component similar to this where you are able to declare layout and dont 
 mess with HTML elements and CSS. This is on our todo list.
 
 
