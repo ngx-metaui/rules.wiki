@@ -2,7 +2,7 @@
 
 This document discuss possible ways how we could separate rule engine from its UI layer so it could be
 UI widget library agnostic to allow you plug-in any angular based framework but first most of these 
-notes to be prototyped first to see if there is a way. 
+notes needs to be prototyped first to see if there is a way. 
 
 
 
