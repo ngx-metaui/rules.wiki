@@ -2,7 +2,7 @@ Create an app similar to this one https://rxviz.com/examples/basic-interval, wit
 
 Sidebar will have : 
 
-**Getting started**
+* Getting started
 * Nesting Rules 
 * Inlined Rules
 * Property Values
